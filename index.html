@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bee Robot - Escola de Tecnologia e Inovação</title>
+    <meta name="description" content="A Bee Robot é a referência em tecnologia na região de Araraquara. Cursos de robótica, games e programação para todas as idades.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-purple: #51168C;
+            --accent-yellow: #F2A900;
+            --neon-blue: #00F0FF;
+            --bg-black: #000000;
+            --text-light: #FFFFFF;
+            --grid-color: rgba(0, 240, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        /* Cursor Customizado em SVG (Seta Tech) */
+        body {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><path d="M3 3 L22 11 L13 13 L11 22 Z" fill="%23000000" stroke="%2300F0FF" stroke-width="2" stroke-linejoin="round"/><path d="M5 5 L19 11 L12 12.5 L11 19 Z" fill="%23F2A900"/></svg>') 3 3, auto;
+        }
+
+        a, button, .course-card, .reason-card, .audience-item, .whatsapp-float {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><path d="M3 3 L22 11 L13 13 L11 22 Z" fill="%23000000" stroke="%23F2A900" stroke-width="2" stroke-linejoin="round"/><path d="M5 5 L19 11 L12 12.5 L11 19 Z" fill="%2300F0FF"/></svg>') 3 3, pointer !important;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-light);
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: center center;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cyber-font {
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        /* Sticky Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            transition: all 0.3s ease;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        .logo-container img {
+            height: 45px;
+            margin-right: 15px;
+            filter: drop-shadow(0 0 5px var(--neon-blue));
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links li a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 8px var(--neon-blue);
+        }
+
+        /* Buttons */
+        .btn-neon {
+            background: transparent;
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2), inset 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+
+        .btn-neon:hover {
+            background: var(--neon-blue);
+            color: var(--bg-black);
+            box-shadow: 0 0 20px var(--neon-blue), inset 0 0 10px var(--neon-blue);
+        }
+
+        .btn-yellow {
+            background: var(--accent-yellow);
+            color: var(--bg-black);
+            border: 2px solid var(--accent-yellow);
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(242, 169, 0, 0.5);
+            display: inline-block;
+        }
+
+        .btn-yellow:hover {
+            background: transparent;
+            color: var(--accent-yellow);
+            box-shadow: 0 0 25px rgba(242, 169, 0, 0.8), inset 0 0 15px rgba(242, 169, 0, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 5% 50px;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(81, 22, 140, 0.6) 0%, var(--bg-black) 70%);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--text-light);
+            text-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--bg-purple);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--neon-blue);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        /* Container & Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        .section-title span {
+            color: var(--accent-yellow);
+            text-shadow: 0 0 10px rgba(242, 169, 0, 0.5);
+        }
+
+        /* Sobre Nós */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--accent-yellow);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .about-highlight {
+            background: rgba(81, 22, 140, 0.3);
+            border-left: 4px solid var(--neon-blue);
+            padding: 20px;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .about-image {
+            position: relative;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+            padding: 10px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            display: block;
+            filter: grayscale(20%) contrast(120%);
+        }
+
+        /* Por que escolher */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .reason-card {
+            background: rgba(81, 22, 140, 0.2);
+            border: 1px solid var(--bg-purple);
+            padding: 40px 30px;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reason-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 2px;
+            background: var(--neon-blue);
+            transition: 0.5s;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.15);
+            background: rgba(81, 22, 140, 0.4);
+        }
+
+        .reason-card:hover::before {
+            left: 0;
+        }
+
+        .reason-icon {
+            font-size: 3rem;
+            color: var(--accent-yellow);
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(242, 169, 0, 0.5);
+        }
+
+        .reason-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .reason-card p {
+            font-size: 1.1rem;
+            color: #bbb;
+        }
+
+        /* Cursos */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 5px;
+            padding: 30px;
+            position: relative;
+            transition: 0.3s;
+            z-index: 1;
+        }
+
+        .course-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 30px; height: 30px;
+            border-bottom: 3px solid var(--neon-blue);
+            border-right: 3px solid var(--neon-blue);
+            transition: 0.3s;
+        }
+        
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 30px; height: 30px;
+            border-top: 3px solid var(--accent-yellow);
+            border-left: 3px solid var(--accent-yellow);
+            transition: 0.3s;
+        }
+
+        .course-card:hover {
+            border-color: var(--bg-purple);
+            box-shadow: 0 0 20px rgba(81, 22, 140, 0.5);
+        }
+
+        .course-card:hover::after, .course-card:hover::before {
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .course-icon {
+            font-size: 2.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+        }
+
+        .course-card h3 {
+            font-size: 1.6rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .course-card p {
+            color: #aaa;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* Público-Alvo */
+        .audience-section {
+            background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(81,22,140,0.8), rgba(0,0,0,0.9));
+            border-top: 1px solid var(--neon-blue);
+            border-bottom: 1px solid var(--accent-yellow);
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .audience-item {
+            padding: 30px 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+
+        .audience-item:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-yellow);
+            box-shadow: 0 0 15px rgba(242, 169, 0, 0.3);
+        }
+
+        .audience-item i {
+            font-size: 3rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .audience-item:hover i {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .audience-item h4 {
+            font-size: 1.3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            border-top: 2px solid var(--bg-purple);
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 40px;
+        }
+
+        .footer-brand img {
+            height: 50px;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            color: #888;
+            max-width: 300px;
+            font-size: 1.1rem;
+        }
+
+        .footer-contact h3 {
+            color: var(--accent-yellow);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list li {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-list i {
+            color: var(--neon-blue);
+            font-size: 1.5rem;
+        }
+
+        .contact-list a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .contact-list a:hover {
+            color: var(--accent-yellow);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid #222;
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s;
+            animation: pulse-wa 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse-wa {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        @keyframes floatLogo {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes floatLogo {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3rem; }
+            .audience-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Mobile menu toggle can be implemented */
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.2rem; }
+            header { justify-content: center; flex-direction: column; gap: 15px; }
+            .btn-neon { display: none; } /* Hide secondary button in header for space */
+            .section-title { font-size: 2.2rem; }
+            .whatsapp-float { bottom: 20px; right: 20px; }
+        }
+        
+        @media (max-width: 480px) {
+            .audience-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Header -->
+    <header>
+        <a href="#" class="logo-container">
+            <img src="logo escrito.png" alt="Bee Robot Logo">
+        </a>
+        <ul class="nav-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">A Escola</a></li>
+            <li><a href="#cursos">Cursos</a></li>
+            <li><a href="#publico">Público</a></li>
+        </ul>
+        <a href="https://api.whatsapp.com/send?phone=5516997225608&text=Olá! Gostaria de agendar uma aula experimental!" target="_blank" class="btn-neon">
+            <i class="fa-brands fa-whatsapp"></i> MATRICULE-SE
+        </a>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <img src="logo escrito.png" alt="Bee Robot" style="max-width: 400px; width: 90%; margin-bottom: 30px; filter: drop-shadow(0 0 20px var(--neon-blue)); animation: floatLogo 4s ease-in-out infinite;">
+            <h1 class="cyber-font">#PROGRAMANDO <br>O <span>FUTURO</span></h1>
+            <p>O ensino definitivo de tecnologia e inovação para todas as idades. Transforme paixão por tecnologia em habilidades essenciais para o amanhã.</p>
+            <a href="https://api.whatsapp.com/send?phone=5516997225608&text=Olá! Gostaria de agendar uma aula experimental!" target="_blank" class="btn-yellow">
+                <i class="fa-solid fa-rocket"></i> Agendar Aula Experimental
+            </a>
+        </div>
+    </section>
+
+    <!-- Sobre Nós & Por que escolher -->
+    <section id="sobre" class="container">
+        <h2 class="section-title">A <span>Referência em Tecnologia</span> na Região de Araraquara</h2>
+        
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>INOVAÇÃO E METODOLOGIA</h3>
+                <p>Na <strong>Bee Robot - Escola de Tecnologia e Inovação</strong>, nós acreditamos que aprender tecnologia deve ser empolgante, prático e transformador. Localizados no coração de Araraquara, oferecemos um ambiente imersivo onde os alunos não são apenas consumidores, mas criadores do amanhã.</p>
+                <div class="about-highlight cyber-font">
+                    [ SYS.MSG ]: Conectando mentes criativas às profissões do futuro.
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="daiane.png" alt="Metodologia Bee Robot">
+            </div>
+        </div>
+
+        <h3 class="section-title" style="margin-top: 80px; font-size: 2.2rem;">Por que escolher a <span>Bee Robot?</span></h3>
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <i class="fa-solid fa-microchip reason-icon"></i>
+                <h4>Aprendizado Prático</h4>
+                <p>Mão na massa desde a primeira aula. Crie projetos reais que funcionam no mundo físico e digital.</p>
+            </div>
+            <div class="reason-card">
+                <i class="fa-solid fa-vr-cardboard reason-icon"></i>
+                <h4>Equipamentos Modernos</h4>
+                <p>Laboratórios equipados com o que há de mais atual em robótica e desenvolvimento de software.</p>
+            </div>
+            <div class="reason-card">
+                <i class="fa-solid fa-briefcase reason-icon"></i>
+                <h4>Preparação para o Mercado</h4>
+                <p>Habilidades alinhadas com as demandas reais das profissões mais bem pagas do século 21.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cursos -->
+    <section id="cursos" class="container" style="padding-top: 0;">
+        <h2 class="section-title">NOSSOS <span>CURSOS</span></h2>
+        
+        <div class="courses-grid">
+            <div class="course-card">
+                <i class="fa-solid fa-gamepad course-icon"></i>
+                <h3>Desenvolvedor de Games</h3>
+                <p>Crie seus próprios universos! Aprenda lógica, design e programação de jogos do zero ao avançado.</p>
+            </div>
+            <div class="course-card">
+                <i class="fa-solid fa-robot course-icon"></i>
+                <h3>Robótica Educacional</h3>
+                <p>Construa e programe robôs incríveis. A engenharia e a mecânica ensinadas de forma lúdica.</p>
+            </div>
+            <div class="course-card">
+                <i class="fa-solid fa-calculator course-icon"></i>
+                <h3>Matemática Digital</h3>
+                <p>Reforço do raciocínio lógico através de ferramentas tecnológicas e gamificação inteligente.</p>
+            </div>
+            <div class="course-card">
+                <i class="fa-solid fa-mobile-screen course-icon"></i>
+                <h3>Desenvolvedor de Apps</h3>
+                <p>Transforme ideias em aplicativos mobile reais para smartphones e publique seus projetos.</p>
+            </div>
+            <div class="course-card">
+                <i class="fa-solid fa-car-battery course-icon"></i>
+                <h3>Robótica Arduíno</h3>
+                <p>Automação, eletrônica e programação C++. Domine a plataforma open-source mais famosa do mundo.</p>
+            </div>
+            <div class="course-card">
+                <i class="fa-solid fa-laptop-code course-icon"></i>
+                <h3>Informática Essencial</h3>
+                <p>O domínio absoluto do computador, ferramentas de produtividade e segurança digital.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Público Alvo -->
+    <section id="publico" class="audience-section container">
+        <h2 class="section-title">TECNOLOGIA PARA <span>TODAS AS IDADES</span></h2>
+        
+        <div class="audience-grid">
+            <div class="audience-item">
+                <i class="fa-solid fa-child-reaching"></i>
+                <h4>Crianças</h4>
+            </div>
+            <div class="audience-item">
+                <i class="fa-solid fa-user-astronaut"></i>
+                <h4>Jovens</h4>
+            </div>
+            <div class="audience-item">
+                <i class="fa-solid fa-user-tie"></i>
+                <h4>Adultos</h4>
+            </div>
+            <div class="audience-item">
+                <i class="fa-solid fa-glasses"></i>
+                <h4>Melhor Idade</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mapa de Localização -->
+    <section id="localizacao" class="container" style="padding-top: 20px; text-align: center;">
+        <h2 class="section-title">NOSSA <span>LOCALIZAÇÃO</span></h2>
+        <div style="border: 2px solid var(--neon-blue); padding: 10px; border-radius: 10px; box-shadow: 0 0 20px rgba(0, 240, 255, 0.2); background: rgba(0, 0, 0, 0.8);">
+            <!-- Embutindo o mapa do Google Maps -->
+            <!-- O filtro CSS invert(90%) hue-rotate(180deg) deixa o mapa com aspecto 'Dark Mode' combinando perfeitamente com o tema Cyberpunk -->
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3699.5529596637841!2d-48.1812!3d-21.7876!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94b8f3e58b8fbd8b%3A0xe6bf44bc47a3bdb3!2sAv.%20Jos%C3%A9%20Bonif%C3%A1cio%2C%201187%20-%20Centro%2C%20Araraquara%20-%20SP%2C%2014801-150!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" 
+                width="100%" 
+                height="400" 
+                style="border:0; border-radius: 5px; filter: invert(90%) hue-rotate(180deg) contrast(110%);" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        <p style="margin-top: 25px; font-size: 1.3rem; color: #ddd; text-transform: uppercase; letter-spacing: 1px;">
+            <i class="fa-solid fa-location-dot" style="color: var(--accent-yellow); margin-right: 10px; text-shadow: 0 0 10px rgba(242, 169, 0, 0.5);"></i> 
+            Av. José Bonifácio, 1187 - Centro, Araraquara - SP, 14801-150
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="logo escrito.png" alt="Bee Robot Logo">
+                <p>Escola de Tecnologia e Inovação. Conectando o presente ao futuro digital através da educação inovadora.</p>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>ENTRE EM CONTATO</h3>
+                <ul class="contact-list">
+                    <li>
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <a href="https://api.whatsapp.com/send?phone=5516997225608" target="_blank">(16) 99722-5608</a>
+                    </li>
+                    <li>
+                        <i class="fa-brands fa-instagram"></i>
+                        <a href="https://instagram.com/beerobotararaquara" target="_blank">@beerobotararaquara</a>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Araraquara - SP</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bee Robot - Escola de Tecnologia e Inovação. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://api.whatsapp.com/send?phone=5516997225608&text=Olá! Gostaria de agendar uma aula experimental!" class="whatsapp-float" target="_blank" aria-label="Fale conosco no WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Sticky Header Script -->
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(0, 0, 0, 0.95)';
+                header.style.padding = '10px 5%';
+            } else {
+                header.style.background = 'rgba(0, 0, 0, 0.85)';
+                header.style.padding = '15px 5%';
+            }
+        });
+
+    </script>
+</body>
+</html>
